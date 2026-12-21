@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "trailmap",
+  "version": "${version}",
+  "name": "TrailMap",
+  "description": "A lightweight minimap and world map in one mod. Put the same jar on the server and on every client.",
+  "authors": [
+    "TrailMap contributors"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.trailmap.TrailMap"
+    ],
+    "client": [
+      "dev.trailmap.client.TrailMapClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
