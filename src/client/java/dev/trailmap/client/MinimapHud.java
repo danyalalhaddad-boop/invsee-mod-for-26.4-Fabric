@@ -77,8 +77,8 @@ final class MinimapHud {
 		for (Waypoint wp : WorldState.waypoints(dim)) {
 			int sx = x0 + (int) ((wp.x() - baseX + 0.5) * CELL_PX / step);
 			int sy = y0 + (int) ((wp.z() - baseZ + 0.5) * CELL_PX / step);
-			sx = Mth.clamp(sx, x0 + 2, x0 + SIZE - 3);
-			sy = Mth.clamp(sy, y0 + 2, y0 + SIZE - 3);
+			sx = Math.clamp(sx, x0 + 2, x0 + SIZE - 3);
+sy = Math.clamp(sy, y0 + 2, y0 + SIZE - 3);
 			graphics.fill(sx - 2, sy - 2, sx + 3, sy + 3, 0xFF000000);
 			graphics.fill(sx - 1, sy - 1, sx + 2, sy + 2, wp.color());
 		}
