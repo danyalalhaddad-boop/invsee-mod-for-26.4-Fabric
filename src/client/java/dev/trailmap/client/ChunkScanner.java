@@ -97,7 +97,7 @@ final class ChunkScanner {
 					continue;
 				}
 				int yNorth = (z > 0 && ys[i - 16] != NO_DATA) ? ys[i - 16] : ys[i];
-				int diff = Mth.clamp(ys[i] - yNorth, -4, 4);
+				int diff = Math.clamp(ys[i] - yNorth, -4, 4);
 				tile.argb[i] = shade(base[i], 1.0 + diff * 0.07);
 			}
 		}
@@ -121,9 +121,9 @@ final class ChunkScanner {
 	}
 
 	static int shade(int rgb, double factor) {
-		int r = Mth.clamp((int) (((rgb >> 16) & 0xFF) * factor), 0, 255);
-		int g = Mth.clamp((int) (((rgb >> 8) & 0xFF) * factor), 0, 255);
-		int b = Mth.clamp((int) ((rgb & 0xFF) * factor), 0, 255);
+		int r = Math.clamp((int) (((rgb >> 16) & 0xFF) * factor), 0, 255);
+int g = Math.clamp((int) (((rgb >> 8) & 0xFF) * factor), 0, 255);
+int b = Math.clamp((int) ((rgb & 0xFF) * factor), 0, 255);
 		return 0xFF000000 | (r << 16) | (g << 8) | b;
 	}
 }
