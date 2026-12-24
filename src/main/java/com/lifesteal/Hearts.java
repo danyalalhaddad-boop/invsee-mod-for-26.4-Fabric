@@ -102,7 +102,7 @@ public final class Hearts {
 
 	private static void dropHeart(ServerPlayer victim) {
 		// randomly=true tosses it like normal death loot. thrownFromHand=false means no owner, so anyone can grab it.
-		ItemEntity drop = victim.createItemStackToDrop(new ItemStack(ModItems.HEART), true, false);
+		ItemEntity drop = victim.createItemStackToDrop(ModItems.createHeart(1), true, false);
 		if (drop != null) {
 			victim.level().addFreshEntity(drop);
 		}

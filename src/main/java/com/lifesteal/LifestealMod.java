@@ -7,7 +7,6 @@ public class LifestealMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		ModItems.register();
 		LifestealEvents.register();
 		LifestealCommands.register();
 	}

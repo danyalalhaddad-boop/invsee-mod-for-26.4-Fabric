@@ -19,7 +19,7 @@ Kill players to steal their hearts. Die to anything else (mobs, falls, lava) and
 | `/lifesteal hearts <player>` | everyone | Shows someone else's hearts |
 | `/lifesteal set <player> <hearts>` | ops (level 2+) | Sets hearts from 1 to 512, past the 20 max |
 
-To hand out hearts directly: `/give @s lifesteal:heart`
+Hearts are Ghast Tears named **Heart**, so they stack and trade like any Ghast Tear.
 
 ## Changing the balance
 
@@ -28,7 +28,7 @@ Open `src/main/java/com/lifesteal/Hearts.java` and edit `MIN_HEARTS`, `NATURAL_M
 ## Installing
 
 1. Build the jar (see below), or download it from the build artifacts.
-2. Put `lifesteal-1.0.0.jar` and Fabric API for 26.4 in your server's `mods` folder.
+2. Put `lifesteal-1.0.0.jar` and Fabric API for 26.4 in your server's `mods` folder. Players don't need to install anything.
 3. Start the server.
 
 ## Building on GitHub

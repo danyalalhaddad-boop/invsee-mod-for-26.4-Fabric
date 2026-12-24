@@ -21,7 +21,7 @@ public final class LifestealEvents {
 		// Right-clicking a heart item absorbs it.
 		UseItemCallback.EVENT.register((player, level, hand) -> {
 			ItemStack stack = player.getItemInHand(hand);
-			if (!stack.is(ModItems.HEART)) {
+			if (!ModItems.isHeart(stack)) {
 				return InteractionResult.PASS;
 			}
 			if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
