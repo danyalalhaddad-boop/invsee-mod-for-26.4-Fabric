@@ -1,12 +1,13 @@
 package com.lifesteal;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,11 +39,11 @@ public final class LifestealCommands {
 						.requires(PermissionPredicates.require(SET_HEARTS_PERMISSION, PermissionLevel.GAMEMASTERS))
 						.then(Commands.argument("player", EntityArgument.player())
 								.then(Commands.argument("hearts",
-												IntegerArgumentType.integer(Hearts.MIN_HEARTS, Hearts.ABSOLUTE_MAX_HEARTS))
+												new IntegerArgument(MinMaxBounds.Bounds.between(Hearts.MIN_HEARTS, Hearts.ABSOLUTE_MAX_HEARTS)))
 										.executes(ctx -> setHearts(
 												ctx.getSource(),
 												EntityArgument.getPlayer(ctx, "player"),
-												IntegerArgumentType.getInteger(ctx, "hearts"))))));
+												ctx.getArgument("hearts", Integer.class))))));
 	}
 
 	private static int showHearts(CommandSourceStack source, ServerPlayer target) {
