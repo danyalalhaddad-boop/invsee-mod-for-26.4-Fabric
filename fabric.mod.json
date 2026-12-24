@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "lifesteal",
+	"version": "${version}",
+	"name": "Lifesteal",
+	"description": "Kill players to steal their hearts. Die to anything else and your heart drops for anyone to pick up.",
+	"authors": [
+		"Your Name"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/lifesteal/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.lifesteal.LifestealMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
