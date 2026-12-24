@@ -1,0 +1,29 @@
+# Builds the mod on every push, pull request, or manual run.
+# To get the jar: open the run in the Actions tab and download the "lifesteal-mod" artifact.
+# The file you want is lifesteal-1.0.0.jar (ignore the -sources jar).
+
+name: build
+on: [pull_request, push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: lifesteal-mod
+          path: build/libs/
