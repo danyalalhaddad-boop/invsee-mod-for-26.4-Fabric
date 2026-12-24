@@ -39,7 +39,7 @@ public final class LifestealCommands {
 						.requires(PermissionPredicates.require(SET_HEARTS_PERMISSION, PermissionLevel.GAMEMASTERS))
 						.then(Commands.argument("player", EntityArgument.player())
 								.then(Commands.argument("hearts",
-												new IntegerArgument(MinMaxBounds.Bounds.between(Hearts.MIN_HEARTS, Hearts.ABSOLUTE_MAX_HEARTS)))
+												new IntegerArgument(MinMaxBounds.Bounds.between(Hearts.MIN_HEARTS, Hearts.ABSOLUTE_MAX_HEARTS)).toBrigadier())
 										.executes(ctx -> setHearts(
 												ctx.getSource(),
 												EntityArgument.getPlayer(ctx, "player"),
